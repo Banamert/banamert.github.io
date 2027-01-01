@@ -22,6 +22,17 @@ main{max-width:1160px;margin:auto;padding:24px 24px 40px}.eyebrow{font-size:.77r
 td input{width:96px;padding:.45rem .5rem;min-height:38px}td button{padding:.45rem .6rem;min-height:38px;font-size:.8rem}.sym{font-weight:750;font-size:1rem}.secondary{display:block;color:var(--muted);font-size:.72rem;max-width:200px;overflow-wrap:anywhere}.pos{color:var(--positive)}.neg{color:var(--negative)}.num{white-space:nowrap}.notice{font-size:.85rem;line-height:1.55}.error{color:var(--negative)}.toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.key-box{margin-top:10px}.key-box summary{cursor:pointer;font-weight:650;color:var(--accent)}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}footer{max-width:1160px;margin:auto;padding:0 24px 24px;color:var(--muted);font-size:.8rem}
 @media(max-width:600px){header,main{padding-left:14px;padding-right:14px}main{padding-top:12px}.panel{padding:14px}.form-row label{min-width:100px}.form-row .primary{flex:1}.brand{font-size:1rem}nav{gap:2px}nav a{padding:.35rem .45rem}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<link rel="canonical" href="https://banamert.github.io/daily-dashboard/market.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daily Dashboard">
+<meta property="og:title" content="Daily Dashboard | Borsa takipçisi">
+<meta property="og:description" content="Hisse takip listesi, manuel veya isteğe bağlı fiyat girişi ve sanal portföy hesaplamaları.">
+<meta property="og:url" content="https://banamert.github.io/daily-dashboard/market.html">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Daily Dashboard | Borsa takipçisi">
+<meta name="twitter:description" content="Hisse takip listesi, manuel veya isteğe bağlı fiyat girişi ve sanal portföy hesaplamaları.">
+<link rel="stylesheet" href="share.css">
 </head>
 <body>
 <header>
@@ -32,6 +43,7 @@ td input{width:96px;padding:.45rem .5rem;min-height:38px}td button{padding:.45re
 </header>
 <main>
 <section class="hero"><span class="eyebrow"><span data-t="Analiz aracı">Analiz aracı</span></span><h1><span data-t="Borsa takipçisi">Borsa takipçisi</span></h1><p><span data-t="Takip etmek istediğin hisseleri ekle. Fiyatları kendin gir, sanal adet ve alış maliyeti üzerinden portföyün değerini ve gerçekleşmemiş kâr/zararı hesapla.">Takip etmek istediğin hisseleri ekle. Fiyatları kendin gir, sanal adet ve alış maliyeti üzerinden portföyün değerini ve gerçekleşmemiş kâr/zararı hesapla.</span></p><span class="chip"><span data-t="Sanal portföy · Gerçek emir yok">Sanal portföy · Gerçek emir yok</span></span><p class="notice"><span data-t="Fiyatlar otomatik canlı veri değildir. Girilen veya isteğe bağlı olarak alınan son fiyatın tarih ve kaynağı her satırda gösterilir.">Fiyatlar otomatik canlı veri değildir. Girilen veya isteğe bağlı olarak alınan son fiyatın tarih ve kaynağı her satırda gösterilir.</span></p></section>
+<div class="dd-share" role="group" aria-label="Bu sayfayı paylaş" data-share-page="market"><span class="dd-share__label" data-share="label">Bu sayfayı paylaş</span><div class="dd-share__actions"><a class="dd-share__button" data-share="whatsapp" href="https://wa.me/?text=Daily%20Dashboard%20%7C%20Borsa%20takip%C3%A7isi%0Ahttps%3A%2F%2Fbanamert.github.io%2Fdaily-dashboard%2Fmarket.html%3Flang%3Dtr" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="dd-share__button" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbanamert.github.io%2Fdaily-dashboard%2Fmarket.html%3Flang%3Dtr" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="dd-share__button" data-share="x" href="https://twitter.com/intent/tweet?text=Daily%20Dashboard%20%7C%20Borsa%20takip%C3%A7isi&amp;url=https%3A%2F%2Fbanamert.github.io%2Fdaily-dashboard%2Fmarket.html%3Flang%3Dtr" target="_blank" rel="noopener noreferrer">X</a><button type="button" class="dd-share__button" data-share="copy">Bağlantıyı kopyala</button><button type="button" class="dd-share__button" data-share="native" hidden>Paylaş</button></div><p class="dd-share__status" data-share="status" role="status" aria-live="polite"></p><input class="dd-share__url" data-share="url" type="text" aria-label="Public URL" readonly hidden></div>
 <section class="panel" aria-labelledby="summary-heading">
 <h2 id="summary-heading"><span data-t="Sanal portföy özeti">Sanal portföy özeti</span></h2><p class="notice"><span data-t="Her para birimi ayrı hesaplanır; kur çevrimi yapılmaz. Fiyatı eksik pozisyonlar toplam piyasa değerine ve kâr/zarar hesabına dahil edilmez.">Her para birimi ayrı hesaplanır; kur çevrimi yapılmaz. Fiyatı eksik pozisyonlar toplam piyasa değerine ve kâr/zarar hesabına dahil edilmez.</span></p><div id="summary" class="summary-area" aria-live="polite"></div>
 </section>
@@ -158,5 +170,6 @@ $('reset').onclick=()=>{if(confirm(t("Takip listesindeki tüm sanal kayıtlar si
 items=load();lang=language();applyLanguage();$('lang').addEventListener('change',()=>{lang=$('lang').value;try{localStorage.setItem('daily:language',JSON.stringify(lang));localStorage.setItem('daily-dashboard-language',lang)}catch{}applyLanguage()});
 })();
 </script>
+<script src="share.js"></script>
 </body>
 </html>

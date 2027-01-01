@@ -1,0 +1,12 @@
+/* Compact, responsive public-page sharing controls. */
+.dd-share{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;border:1px solid var(--border,#2a3b4e);border-radius:12px;padding:10px 12px;margin:12px 0 20px;font-size:.86rem}
+.dd-share__label{font-weight:680;flex:0 0 auto;color:inherit}
+.dd-share__actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.dd-share .dd-share__button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 10px;gap:5px;border:1px solid var(--border,#506172);border-radius:8px;background:transparent;color:inherit;font:inherit;line-height:1.2;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:none}
+.dd-share .dd-share__button:hover{border-color:var(--accent,#37d2c1);color:var(--accent,#37d2c1);text-decoration:none}
+.dd-share .dd-share__button:focus-visible,.dd-share__url:focus-visible{outline:2px solid var(--accent,#37d2c1);outline-offset:3px}
+.dd-share__status{color:inherit;flex-basis:100%;margin:0;font-size:.82rem;line-height:1.45}
+.dd-share__status:empty{display:none}
+.dd-share__url{width:100%;min-width:0;flex-basis:100%;color:inherit;background:transparent;border:1px solid var(--border,#506172);border-radius:6px;padding:8px;font:inherit}
+.dd-share [hidden]{display:none!important}
+@media(max-width:520px){.dd-share{padding:10px;gap:8px;margin:8px 0 16px}.dd-share__label{flex-basis:100%}.dd-share__actions{width:100%}.dd-share .dd-share__button{min-height:44px;flex:1 1 auto;padding-inline:9px}}

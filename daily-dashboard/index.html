@@ -1,9 +1,21 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Daily Dashboard: currency conversion, gold reference calculator and weather."><title>Daily Dashboard</title><link rel="stylesheet" href="styles.css"></head>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Daily Dashboard: currency conversion, gold reference calculator and weather."><title>Daily Dashboard</title><link rel="stylesheet" href="styles.css"><link rel="canonical" href="https://banamert.github.io/daily-dashboard/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daily Dashboard">
+<meta property="og:title" content="Daily Dashboard | Günlük ekran">
+<meta property="og:description" content="Döviz çevrimleri, altın referans hesaplayıcı ve hava durumu tek ekranda.">
+<meta property="og:url" content="https://banamert.github.io/daily-dashboard/">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Daily Dashboard | Günlük ekran">
+<meta name="twitter:description" content="Döviz çevrimleri, altın referans hesaplayıcı ve hava durumu tek ekranda.">
+<link rel="stylesheet" href="share.css">
+</head>
 <body><main>
 <header><div class="brand"><div class="symbol" aria-hidden="true">⌁</div><div><h1>Daily Dashboard</h1><p data-t="subtitle">Döviz, altın ve hava durumu</p></div></div><div class="top-actions"><label class="sr" for="lang">Language</label><select id="lang"><option value="tr">TR</option><option value="de">DE</option><option value="en">EN</option></select><button id="theme" type="button" aria-pressed="false" aria-label="Theme">☀</button><button id="demo" data-t="demoOn" type="button">Örnek mod</button></div></header>
 <nav aria-label="Apps"><a class="active" href="index.html" data-t="home">Günlük ekran</a><a href="market.html" data-t="market">Borsa</a><a href="news.html" data-t="news">Haberler</a><a href="game.html" data-t="game">Oyun</a></nav>
 <section class="hero"><div><p class="eyebrow" data-t="overview">GÜNÜN ÖZETİ</p><h2 data-t="hero">Bir bakışta güncel bilgiler</h2><p data-t="herotext">Referans kurlarını hesapla, altın değerini tahmin et ve hava durumuna bak.</p></div><div><p id="today" class="date"></p><span id="mode" class="badge" aria-live="polite"></span></div></section>
+<div class="dd-share" role="group" aria-label="Bu sayfayı paylaş" data-share-page="overview"><span class="dd-share__label" data-share="label">Bu sayfayı paylaş</span><div class="dd-share__actions"><a class="dd-share__button" data-share="whatsapp" href="https://wa.me/?text=Daily%20Dashboard%20%7C%20G%C3%BCnl%C3%BCk%20ekran%0Ahttps%3A%2F%2Fbanamert.github.io%2Fdaily-dashboard%2F%3Flang%3Dtr" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="dd-share__button" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbanamert.github.io%2Fdaily-dashboard%2F%3Flang%3Dtr" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="dd-share__button" data-share="x" href="https://twitter.com/intent/tweet?text=Daily%20Dashboard%20%7C%20G%C3%BCnl%C3%BCk%20ekran&amp;url=https%3A%2F%2Fbanamert.github.io%2Fdaily-dashboard%2F%3Flang%3Dtr" target="_blank" rel="noopener noreferrer">X</a><button type="button" class="dd-share__button" data-share="copy">Bağlantıyı kopyala</button><button type="button" class="dd-share__button" data-share="native" hidden>Paylaş</button></div><p class="dd-share__status" data-share="status" role="status" aria-live="polite"></p><input class="dd-share__url" data-share="url" type="text" aria-label="Public URL" readonly hidden></div>
 <section class="strip" aria-label="Reference rates" id="watch"></section>
 <div class="grid">
   <section class="panel convert"><div class="heading"><span class="icon">⇄</span><div><h2 data-t="currency">Döviz çevirici</h2><p data-t="currencyHint">Günlük referans kur</p></div></div>
@@ -27,4 +39,5 @@
   </section>
 </div>
 <footer><p data-t="sourceNote">Kurlar gün içi alış-satış fiyatı değil, günlük referans değerlerdir. Altın değeri işçilik, komisyon ve mağaza makasını içermez. Hava durumu model tahminidir.</p><p><a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter API</a> · <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo (CC BY 4.0)</a> · <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> · <a href="https://github.com/Banamert/daily-dashboard" target="_blank" rel="noopener noreferrer" data-t="code">Kaynak kodu</a></p></footer>
-</main><script src="core.js"></script><script src="dashboard.js"></script></body></html>
+</main><script src="core.js"></script><script src="dashboard.js"></script><script src="share.js"></script>
+</body></html>

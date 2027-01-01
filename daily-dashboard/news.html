@@ -50,6 +50,17 @@
     @media(max-width:580px){main,footer,.nav{padding-left:16px;padding-right:16px}.results,.fields{grid-template-columns:1fr}.nav{gap:9px}.brand{margin-right:auto}.nav nav{order:3;flex:0 0 100%;gap:3px}.panel,.story{padding:16px}.primary{width:100%}.hint{min-width:0}.hero{gap:12px;margin-top:0}}
     @media(prefers-reduced-motion:no-preference){.story{transition:background .15s,border-color .15s}}
   </style>
+<link rel="canonical" href="https://banamert.github.io/daily-dashboard/news.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daily Dashboard">
+<meta property="og:title" content="Daily Dashboard | Haber akışı">
+<meta property="og:description" content="Teknoloji ve dünya haberlerini kaynaklarına göre filtrele ve keşfet.">
+<meta property="og:url" content="https://banamert.github.io/daily-dashboard/news.html">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Daily Dashboard | Haber akışı">
+<meta name="twitter:description" content="Teknoloji ve dünya haberlerini kaynaklarına göre filtrele ve keşfet.">
+<link rel="stylesheet" href="share.css">
 </head>
 <body>
 <header>
@@ -71,6 +82,7 @@
     <div><span class="eyebrow" data-t="eyebrow">Takip et · Keşfet · Oku</span><h1 data-t="heading">Haber akışı</h1><p data-t="intro">Teknoloji gündemini veya dünyadaki gelişmeleri kaynaklarıyla incele.</p></div>
     <span class="badge"><span class="dot" aria-hidden="true"></span><span id="providerBadge">Hacker News</span></span>
   </section>
+<div class="dd-share" role="group" aria-label="Bu sayfayı paylaş" data-share-page="news"><span class="dd-share__label" data-share="label">Bu sayfayı paylaş</span><div class="dd-share__actions"><a class="dd-share__button" data-share="whatsapp" href="https://wa.me/?text=Daily%20Dashboard%20%7C%20Haber%20ak%C4%B1%C5%9F%C4%B1%0Ahttps%3A%2F%2Fbanamert.github.io%2Fdaily-dashboard%2Fnews.html%3Flang%3Dtr" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="dd-share__button" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbanamert.github.io%2Fdaily-dashboard%2Fnews.html%3Flang%3Dtr" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="dd-share__button" data-share="x" href="https://twitter.com/intent/tweet?text=Daily%20Dashboard%20%7C%20Haber%20ak%C4%B1%C5%9F%C4%B1&amp;url=https%3A%2F%2Fbanamert.github.io%2Fdaily-dashboard%2Fnews.html%3Flang%3Dtr" target="_blank" rel="noopener noreferrer">X</a><button type="button" class="dd-share__button" data-share="copy">Bağlantıyı kopyala</button><button type="button" class="dd-share__button" data-share="native" hidden>Paylaş</button></div><p class="dd-share__status" data-share="status" role="status" aria-live="polite"></p><input class="dd-share__url" data-share="url" type="text" aria-label="Public URL" readonly hidden></div>
   <section class="panel" aria-labelledby="filtersTitle">
     <h2 id="filtersTitle" data-t="filters">Haber filtreleri</h2>
     <form id="newsForm">
@@ -297,5 +309,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = NewsCore;
   loadStories();
 })();
 </script>
+<script src="share.js"></script>
 </body>
 </html>
