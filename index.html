@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Merts Business- und Data-Analytics-Portfolio mit SQL, Python und Excel.">
+  <title>Mert · Data Analytics Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Mert, Startseite"><span class="monogram">M.</span> Mert<span class="brand-muted"> / Data Analytics</span></a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#projekte">Projekte</a><a href="#methoden">Methoden</a>
+      <button id="theme" type="button" aria-label="Helles Design einschalten" aria-pressed="false">☀ <span>Hell</span></button>
+    </nav>
+  </header>
+  <main id="main">
+    <section id="top" class="hero">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> PORTFOLIO · BUSINESS & DATA ANALYTICS</p>
+        <h1>Aus Daten<br><em>Entscheidungen</em><br>machen.</h1>
+        <p class="intro">Hallo, ich bin Mert. Ich untersuche betriebliche Fragestellungen mit SQL, Python und Excel. Meine Projekte verbinden strukturierte Analysen, verständliche Grafiken und reproduzierbare Ergebnisse.</p>
+        <div class="actions"><a class="primary" href="#projekte">Projekte entdecken <span aria-hidden="true">↓</span></a><a class="secondary" href="https://github.com/Banamert">GitHub-Profil ↗</a></div>
+      </div>
+      <aside class="snapshot" aria-label="Beispielergebnisse aus simulierten Projekten">
+        <p class="label"><span class="dot"></span> ANALYSE / SNAPSHOT</p>
+        <h2>Ein Blick in die Daten</h2>
+        <div class="metrics">
+          <div><small>Umsatz 2026</small><strong>3,34 Mio. €</strong><span>+5,3 % zum Vorjahr</span></div>
+          <div><small>OTIF-Quote</small><strong>80,6 %</strong><span>2.400 Lieferungen</span></div>
+          <div><small>Auslastung</small><strong>95,2 %</strong><span>82 Pflegeplätze</span></div>
+          <div><small>A/B-Test</small><strong>+1,91 pp</strong><span>Kaufquote Variante B</span></div>
+        </div>
+        <p class="snapshot-note">Beispielwerte aus fiktiven Datensätzen, keine realen Unternehmen.</p>
+      </aside>
+    </section>
+    <section id="projekte" class="section">
+      <div class="section-heading"><div><p class="eyebrow">01 / PROJECTS</p><h2>Ausgewählte Projekte</h2></div><p>Vier Anwendungen, unterschiedliche Methoden.<br>Alle mit simulierten Daten.</p></div>
+      <div class="filters" aria-label="Projekte filtern">
+        <button type="button" data-filter="all" aria-pressed="true">Alle</button>
+        <button type="button" data-filter="sql" aria-pressed="false">SQL</button>
+        <button type="button" data-filter="python" aria-pressed="false">Python</button>
+        <button type="button" data-filter="excel" aria-pressed="false">Excel</button>
+        <button type="button" data-filter="ml" aria-pressed="false">Machine Learning</button>
+      </div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+      <div class="grid">
+        <article class="card" data-tags="sql python excel">
+          <span class="card-number">01 / SALES</span><div class="mini-chart" role="img" aria-label="Schematische Balkengrafik"><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:78%"></i><i style="--h:66%"></i><i style="--h:91%"></i></div>
+          <h3>Vertriebsanalyse</h3><p>Umsatz, Marge und Plan-Ist im Vergleich. Vom Sternschema bis zum Excel-Dashboard.</p>
+          <div class="tags"><span>SQL</span><span>Python</span><span>Excel</span></div>
+        </article>
+        <article class="card" data-tags="sql python excel">
+          <span class="card-number">02 / HEALTHCARE</span><div class="mini-chart lines" role="img" aria-label="Schematische Auslastungsgrafik"><i style="--h:91%"></i><i style="--h:87%"></i><i style="--h:95%"></i><i style="--h:89%"></i><i style="--h:95%"></i><i style="--h:83%"></i></div>
+          <h3>Pflegeheim-Datenanalyse</h3><p>Analyse von Belegung, Personalausfällen und Dienstplanung mit Simulation und Optimierung.</p>
+          <div class="tags"><span>SQL</span><span>Python</span><span>Excel</span></div>
+        </article>
+        <article class="card" data-tags="sql python ml">
+          <span class="card-number">03 / BUSINESS</span><div class="mini-chart heatmap" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Business Analytics</h3><p>Marketing, Kohorten, A/B-Tests, Kündigungsprognosen und Preisoptimierung.</p>
+          <div class="tags"><span>SQL</span><span>Python</span><span>ML</span></div>
+        </article>
+        <article class="card" data-tags="sql python">
+          <span class="card-number">04 / LOGISTICS</span><div class="mini-chart horizontal" role="img" aria-label="OTIF: A 82,6 Prozent; B 77,4 Prozent; C 82,1 Prozent"><i style="--h:82.6%"></i><i style="--h:77.4%"></i><i style="--h:82.1%"></i></div>
+          <h3>Lieferperformance (OTIF)</h3><p>Pünktliche und vollständige Lieferungen nach Region, Monat und Dienstleister.</p>
+          <div class="tags"><span>SQL</span><span>Python</span><span>KPI</span></div>
+        </article>
+      </div>
+    </section>
+    <section id="methoden" class="section methods">
+      <p class="eyebrow">02 / TOOLKIT</p><h2>Wie ich arbeite</h2>
+      <div class="method-grid">
+        <div><span>01</span><h3>SQL</h3><p>Datenmodelle, Joins, CTEs und Fensterfunktionen.</p></div>
+        <div><span>02</span><h3>Python</h3><p>Datenaufbereitung, Statistik, Visualisierung und Modelle.</p></div>
+        <div><span>03</span><h3>Excel</h3><p>Dashboards, Kennzahlen, Formeln und Finanzmodelle.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Mert · Data Analytics Portfolio</span><a href="https://github.com/Banamert">GitHub ↗</a><small>Alle Projekte verwenden fiktive Daten. Die Projektdateien sind derzeit privat.</small></footer>
+</body>
+</html>
