@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Daily Dashboard: currency conversion, gold reference calculator and weather."><title>Daily Dashboard</title><link rel="stylesheet" href="styles.css"></head>
+<body><main>
+<header><div class="brand"><div class="symbol" aria-hidden="true">⌁</div><div><h1>Daily Dashboard</h1><p data-t="subtitle">Döviz, altın ve hava durumu</p></div></div><div class="top-actions"><label class="sr" for="lang">Language</label><select id="lang"><option value="tr">TR</option><option value="de">DE</option><option value="en">EN</option></select><button id="theme" type="button" aria-pressed="false" aria-label="Theme">☀</button><button id="demo" data-t="demoOn" type="button">Örnek mod</button></div></header>
+<nav aria-label="Apps"><a class="active" href="index.html" data-t="home">Günlük ekran</a><a href="market.html" data-t="market">Borsa</a><a href="news.html" data-t="news">Haberler</a><a href="game.html" data-t="game">Oyun</a></nav>
+<section class="hero"><div><p class="eyebrow" data-t="overview">GÜNÜN ÖZETİ</p><h2 data-t="hero">Bir bakışta güncel bilgiler</h2><p data-t="herotext">Referans kurlarını hesapla, altın değerini tahmin et ve hava durumuna bak.</p></div><div><p id="today" class="date"></p><span id="mode" class="badge" aria-live="polite"></span></div></section>
+<section class="strip" aria-label="Reference rates" id="watch"></section>
+<div class="grid">
+  <section class="panel convert"><div class="heading"><span class="icon">⇄</span><div><h2 data-t="currency">Döviz çevirici</h2><p data-t="currencyHint">Günlük referans kur</p></div></div>
+    <label for="amount" data-t="amount">Tutar</label><input id="amount" type="number" min="0" max="1000000000000" step="any" value="100">
+    <div class="pair"><div><label for="from" data-t="from">Kaynak</label><select id="from"></select></div><button id="swap" class="swap" aria-label="Swap currencies">⇄</button><div><label for="to" data-t="to">Hedef</label><select id="to"></select></div></div>
+    <div class="result" aria-live="polite"><small data-t="result">Karşılığı</small><strong id="fx-result">—</strong><span id="fx-rate">—</span></div>
+    <p class="status" id="fx-status" role="status"></p><button id="fx-refresh" class="secondary" data-t="refresh">Yenile</button><details><summary data-t="manual">Manuel kur gir</summary><label for="fx-manual" data-t="manualRate">1 kaynak para birimi = hedef kur</label><input id="fx-manual" type="number" min="0" step="any" placeholder="0.00"><button id="fx-use-manual" class="secondary" data-t="useManual">Manuel kuru kullan</button></details>
+  </section>
+  <section class="panel gold"><div class="heading"><span class="icon goldicon">Au</span><div><h2 data-t="gold">Altın hesaplayıcı</h2><p data-t="goldHint">Ons referansından gram hesabı</p></div></div>
+    <div class="pair"><div><label for="grams" data-t="grams">Gram</label><input id="grams" type="number" min="0" step="any" value="10"></div><div><label for="karat" data-t="karat">Ayar</label><select id="karat"><option value="24">24K</option><option value="22">22K</option><option value="18">18K</option><option value="14">14K</option></select></div></div>
+    <label for="gold-currency" data-t="quoteCurrency">Para birimi</label><select id="gold-currency"><option>EUR</option><option>TRY</option><option>USD</option><option>GBP</option><option>CHF</option></select>
+    <div class="result goldresult" aria-live="polite"><small data-t="goldValue">Tahmini metal değeri</small><strong id="gold-result">—</strong><span id="gold-rate">—</span></div>
+    <p class="status" id="gold-status" role="status"></p><button id="gold-refresh" class="secondary" data-t="refresh">Yenile</button><details><summary data-t="manualGold">Manuel ons fiyatı gir</summary><label for="gold-manual" data-t="manualGoldLabel">1 ons için seçili para biriminde fiyat</label><input id="gold-manual" type="number" min="0" step="any" placeholder="0.00"><button id="gold-use-manual" class="secondary" data-t="useManual">Manuel kuru kullan</button></details>
+  </section>
+  <section class="panel weather"><div class="heading"><span class="icon weathericon">☁</span><div><h2 data-t="weather">Hava durumu</h2><p data-t="weatherHint">Şehir ve 4 günlük tahmin</p></div></div>
+    <label for="city" data-t="city">Şehir seç</label><select id="city"></select>
+    <form id="search-form"><label for="search" data-t="citySearch">Başka şehir ara</label><div class="search"><input id="search" maxlength="60" placeholder="München" autocomplete="off"><button type="submit" data-t="search">Ara</button></div></form><div id="city-results" aria-live="polite"></div>
+    <div class="weather-now" aria-live="polite"><div><p id="weather-city">Berlin</p><strong id="temp">—</strong><p id="condition">—</p></div><span id="weather-symbol" aria-hidden="true">☁</span></div>
+    <div class="weather-kpis"><div><small data-t="feels">Hissedilen</small><strong id="feels">—</strong></div><div><small data-t="humidity">Nem</small><strong id="humidity">—</strong></div><div><small data-t="wind">Rüzgâr</small><strong id="wind">—</strong></div></div>
+    <div id="forecast" class="forecast"></div><p id="weather-status" class="status" role="status"></p><button id="weather-refresh" class="secondary" data-t="refresh">Yenile</button>
+  </section>
+</div>
+<footer><p data-t="sourceNote">Kurlar gün içi alış-satış fiyatı değil, günlük referans değerlerdir. Altın değeri işçilik, komisyon ve mağaza makasını içermez. Hava durumu model tahminidir.</p><p><a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter API</a> · <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo (CC BY 4.0)</a> · <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> · <a href="https://github.com/Banamert/daily-dashboard" target="_blank" rel="noopener noreferrer" data-t="code">Kaynak kodu</a></p></footer>
+</main><script src="core.js"></script><script src="dashboard.js"></script></body></html>

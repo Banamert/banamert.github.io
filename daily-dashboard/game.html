@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Kare Hafıza · Daily Dashboard</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1425;--panel:#132237;--panel-2:#172a42;--line:#2c405b;--text:#edf7fd;--muted:#a9bdd1;--accent:#50dfc9;--soft:#103b40;--warn:#ffd19b;--radius:20px}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 9% 0%,#15384a 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,select,a{-webkit-tap-highlight-color:transparent}
+    button,select{font:inherit}
+    button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .wrap{width:min(100% - 32px,1120px);margin:auto}
+    header{border-bottom:1px solid var(--line);background:#0b1425c9}
+    .head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;flex-wrap:wrap;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:750}
+    .brand-icon{display:inline-grid;grid-template-columns:repeat(2,7px);gap:3px;padding:8px;background:var(--soft);border:1px solid #33766f;border-radius:11px}
+    .brand-icon i{display:block;width:7px;height:7px;background:var(--accent);border-radius:2px}.brand-icon i:nth-child(2){opacity:.42}
+    nav{display:flex;flex-wrap:wrap;gap:5px}
+    nav a{padding:7px 10px;font-size:.86rem;color:var(--muted);text-decoration:none;border-radius:8px}
+    nav a:hover,nav a[aria-current="page"]{background:var(--soft);color:var(--accent)}
+    .lang{font-size:.86rem;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px}
+    main{padding:35px 0 42px}
+    .intro{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+    .eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .eyebrow::before{content:"";height:8px;width:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 13px #50dfc966}
+    h1{font-size:clamp(2rem,4vw,3rem);line-height:1.04;margin:9px 0 7px;letter-spacing:-.04em}
+    .intro p{max-width:590px;margin:0;color:var(--muted)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:start;gap:20px}
+    .panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:0 20px 48px #02061745}
+    .play{padding:clamp(14px,3vw,26px)}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+    .stat{padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:#0f1b2e;min-width:0}
+    .stat span{font-size:.76rem;color:var(--muted);display:block}
+    .stat strong{font-size:clamp(1.05rem,3vw,1.5rem);letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:block;margin-top:3px}
+    .stat:first-child strong{color:var(--accent)}
+    .progress{height:5px;border-radius:3px;background:#0a1322;overflow:hidden;margin-bottom:15px}
+    .progress span{width:0;display:block;height:100%;background:linear-gradient(90deg,#2c938e,var(--accent));border-radius:3px;transition:width .25s}
+    .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1.35vw,12px);max-width:610px;margin:auto}
+    .card{position:relative;display:grid;place-items:center;aspect-ratio:1.28;min-height:54px;border:1px solid #38516e;border-radius:14px;background:linear-gradient(145deg,#24405c,#1b304a);color:#90afc5;cursor:pointer;isolation:isolate;overflow:hidden;transition:background .16s,transform .15s,border-color .15s}
+    .card:hover:not([aria-disabled="true"]){border-color:#69c5cb;transform:translateY(-2px)}
+    .card .back{display:grid;grid-template-columns:repeat(2,5px);gap:4px;transform:rotate(45deg);opacity:.85}
+    .card .back i{width:5px;height:5px;border:1px solid #91b9d1;border-radius:1px;display:block}.card .back i:nth-child(1){background:#91b9d1}
+    .card .symbol{font-size:clamp(1.3rem,4.4vw,2.4rem);font-weight:750;line-height:1;text-shadow:0 1px 5px #0005}
+    .card .back[hidden],.card .symbol[hidden],.matched-mark[hidden]{display:none}
+    .card.is-open{background:#e8f1f8;color:#18324a;border-color:var(--accent);transform:none}
+    .card.is-matched{background:#153b43;border-color:#38857e;color:var(--accent);cursor:default}
+    .matched-mark{position:absolute;right:6px;top:3px;font-size:.68rem;color:var(--accent);font-weight:700}
+    .status{min-height:48px;display:flex;align-items:center;gap:8px;margin:16px 0 0;padding:10px 13px;border-radius:12px;background:#0f1d30;color:var(--muted);font-size:.87rem}
+    .status::before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;flex:none}
+    .status.win{background:var(--soft);color:var(--accent);font-weight:700}
+    .aside{display:grid;gap:14px}
+    .side{padding:19px}
+    .side h2{font-size:1.05rem;margin:0 0 10px;font-weight:750;letter-spacing:-.02em}
+    .label{display:block;font-size:.82rem;color:var(--muted);margin:0 0 7px}
+    #difficulty{width:100%;border:1px solid var(--line);border-radius:10px;background:#0f1c2d;color:var(--text);padding:10px}
+    #restart{background:var(--accent);color:#082925;border:0;border-radius:10px;font-weight:800;width:100%;padding:11px 12px;margin:12px 0 0;cursor:pointer}
+    #restart:hover{background:#98ffef}
+    .best{padding:12px;border:1px solid #2e5e62;background:#102e36;border-radius:12px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+    .best strong{display:block;font-size:1.1rem;color:var(--accent);font-variant-numeric:tabular-nums}
+    .best small{color:var(--muted);font-size:.8rem}
+    .best-icon{font-size:1.6rem;color:var(--accent)}
+    .tip{color:var(--muted);font-size:.82rem;margin:11px 0 0}
+    ol{padding-left:22px;margin:0;color:var(--muted);font-size:.88rem}ol li{padding-left:3px;margin:7px 0}ol li::marker{font-weight:700;color:var(--accent)}
+    footer{border-top:1px solid var(--line);padding:16px 0 25px;color:var(--muted);font-size:.78rem}
+    @media(max-width:730px){.layout{grid-template-columns:1fr}.aside{grid-template-columns:1fr 1fr}.aside .side:first-child{grid-row:span 2}.intro{display:block}.head{justify-content:space-between}.brand{min-width:0}nav{order:3;flex-basis:100%}main{padding-top:27px}}
+    @media(max-width:470px){.wrap{width:min(100% - 22px,1120px)}.card{border-radius:11px;aspect-ratio:1.05}.stats{gap:7px}.stat{padding:9px 8px}.stat span{font-size:.72rem}.aside{grid-template-columns:1fr}.side{padding:16px}.aside .side:first-child{grid-row:auto}}
+    @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Daily Dashboard</a>
+      <nav aria-label="Modüller">
+        <a href="index.html" data-i18n="navHome">Genel bakış</a>
+        <a href="market.html" data-i18n="navMarket">Borsa</a>
+        <a href="news.html" data-i18n="navNews">Haberler</a>
+        <a href="game.html" aria-current="page" data-i18n="navGame">Oyun</a>
+      </nav>
+      <select class="lang" id="language" aria-label="Dil / Language / Sprache">
+        <option value="tr" selected>TR</option><option value="en">EN</option><option value="de">DE</option>
+      </select>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <div class="eyebrow" data-i18n="eyebrow">Mini oyun</div>
+        <h1 data-i18n="title">Kare Hafıza</h1>
+        <p data-i18n="intro">Kartların ardındaki sembolleri hatırla, eşlerini bul ve mümkün olduğunca az hamlede tüm tahtayı tamamla.</p>
+      </div>
+    </section>
+    <div class="layout">
+      <section class="panel play" aria-labelledby="game-label">
+        <h2 id="game-label" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);" data-i18n="boardLabel">Oyun tahtası</h2>
+        <div class="stats">
+          <div class="stat"><span data-i18n="pairs">Eşleşme</span><strong id="pairs">0 / 8</strong></div>
+          <div class="stat"><span data-i18n="moves">Hamle</span><strong id="moves">0</strong></div>
+          <div class="stat"><span data-i18n="timer">Süre</span><strong id="timer">00:00</strong></div>
+        </div>
+        <div class="progress" role="progressbar" id="progress" aria-label="Eşleşme ilerlemesi" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="progress-bar"></span></div>
+        <div class="board" id="board" role="group" aria-labelledby="game-label"></div>
+        <p class="status" id="status" role="status" aria-live="polite">Başlamak için bir kart seç.</p>
+      </section>
+      <aside class="aside">
+        <section class="panel side">
+          <h2 data-i18n="settings">Oyun ayarları</h2>
+          <label class="label" for="difficulty" data-i18n="difficulty">Zorluk seviyesi</label>
+          <select id="difficulty"><option value="6" data-i18n="easy">Kolay · 6 çift</option><option value="8" selected data-i18n="normal">Orta · 8 çift</option><option value="10" data-i18n="hard">Zor · 10 çift</option></select>
+          <button type="button" id="restart" data-i18n="restart">↻ Yeni oyun</button>
+          <p class="tip" data-i18n="settingsTip">Yeni oyun, kartları yeniden karıştırır.</p>
+        </section>
+        <section class="panel side">
+          <h2 data-i18n="bestTitle">Kişisel rekor</h2>
+          <div class="best"><div><strong id="best">—</strong><small id="best-detail">Henüz tamamlanmış oyun yok.</small></div><div class="best-icon" aria-hidden="true">★</div></div>
+          <p class="tip" data-i18n="bestTip">Rekorlar zorluk seviyesine göre bu tarayıcıda saklanır.</p>
+        </section>
+        <section class="panel side">
+          <h2 data-i18n="howTitle">Nasıl oynanır?</h2>
+          <ol>
+            <li data-i18n="step1">İki kart çevir. Her iki kart bir hamle sayılır.</li>
+            <li data-i18n="step2">Semboller aynıysa kartlar açık kalır.</li>
+            <li data-i18n="step3">Eşleşmezlerse tekrar kapanırlar.</li>
+            <li data-i18n="step4">Klavye: ok tuşlarıyla gezin, Enter veya Boşluk ile çevir.</li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer><div class="wrap" data-i18n="footer">Tarayıcıda çalışan çevrimdışı hafıza oyunu. Hesap veya internet bağlantısı gerekmez.</div></footer>
+
+  <!-- Pure state functions, shared with the automated tests. -->
+  <script id="game-core">
+    (() => {
+      "use strict";
+      const PAIRS = Object.freeze([6, 8, 10]);
+      function makeBoard(pairCount, random = Math.random) {
+        if (!PAIRS.includes(pairCount)) throw new RangeError("Invalid pair count");
+        const values = Array.from({length:pairCount}, (_,i)=>[i,i]).flat();
+        for (let i=values.length-1;i>0;i--) {
+          const j=Math.floor(random()*(i+1));
+          [values[i],values[j]]=[values[j],values[i]];
+        }
+        return values;
+      }
+      function createGame(pairCount, random = Math.random) {
+        return {board:makeBoard(pairCount,random), open:[], matched:[], moves:0, locked:false};
+      }
+      function flip(game,index) {
+        if (!Number.isInteger(index)||index<0||index>=game.board.length||game.locked||game.matched.includes(index)||game.open.includes(index)) {
+          return {game,event:"ignored"};
+        }
+        const open=[...game.open,index];
+        if (open.length===1) return {game:{...game,open},event:"first"};
+        const moves=game.moves+1;
+        if (game.board[open[0]]===game.board[open[1]]) {
+          const matched=[...game.matched,...open];
+          return {game:{...game,moves,open:[],matched},event:matched.length===game.board.length?"win":"match"};
+        }
+        return {game:{...game,moves,open,locked:true},event:"mismatch"};
+      }
+      function closeMismatch(game) {
+        return game.locked ? {...game,open:[],locked:false} : game;
+      }
+      function validBest(value) {
+        return !!value && Number.isInteger(value.moves) && value.moves>0 && Number.isInteger(value.seconds) && value.seconds>=0;
+      }
+      function betterScore(candidate,best) {
+        if (!validBest(candidate)) return false;
+        return !validBest(best) || candidate.moves<best.moves || (candidate.moves===best.moves&&candidate.seconds<best.seconds);
+      }
+      globalThis.MemoryGame=Object.freeze({PAIRS,makeBoard,createGame,flip,closeMismatch,validBest,betterScore});
+    })();
+  </script>
+
+  <script id="game-ui">
+    (() => {
+      "use strict";
+      const G=globalThis.MemoryGame;
+      const $=id=>document.getElementById(id);
+      const symbols=[
+        {mark:"◆",name:["Elmas","Diamond","Diamant"]},
+        {mark:"●",name:["Daire","Circle","Kreis"]},
+        {mark:"▲",name:["Üçgen","Triangle","Dreieck"]},
+        {mark:"■",name:["Kare","Square","Quadrat"]},
+        {mark:"✳",name:["Yıldız","Star","Stern"]},
+        {mark:"✚",name:["Artı","Plus","Plus"]},
+        {mark:"☾",name:["Hilal","Crescent","Sichel"]},
+        {mark:"♥",name:["Kalp","Heart","Herz"]},
+        {mark:"✿",name:["Çiçek","Flower","Blume"]},
+        {mark:"⬟",name:["Beşgen","Pentagon","Fünfeck"]}
+      ];
+      const words={
+        tr:{
+          navHome:"Genel bakış",navMarket:"Borsa",navNews:"Haberler",navGame:"Oyun",eyebrow:"Mini oyun",title:"Kare Hafıza",intro:"Kartların ardındaki sembolleri hatırla, eşlerini bul ve mümkün olduğunca az hamlede tüm tahtayı tamamla.",boardLabel:"Oyun tahtası",pairs:"Eşleşme",moves:"Hamle",timer:"Süre",settings:"Oyun ayarları",difficulty:"Zorluk seviyesi",easy:"Kolay · 6 çift",normal:"Orta · 8 çift",hard:"Zor · 10 çift",restart:"↻ Yeni oyun",settingsTip:"Yeni oyun, kartları yeniden karıştırır.",bestTitle:"Kişisel rekor",bestTip:"Rekorlar zorluk seviyesine göre bu tarayıcıda saklanır.",howTitle:"Nasıl oynanır?",step1:"İki kart çevir. Her iki kart bir hamle sayılır.",step2:"Semboller aynıysa kartlar açık kalır.",step3:"Eşleşmezlerse tekrar kapanırlar.",step4:"Klavye: ok tuşlarıyla gezin, Enter veya Boşluk ile çevir.",footer:"Tarayıcıda çalışan çevrimdışı hafıza oyunu. Hesap veya internet bağlantısı gerekmez.",ready:"Başlamak için bir kart seç.",first:"Şimdi eşini bul.",match:"Eşleşti! Sıradaki çifti bul.",mismatch:"Bu iki sembol farklı. Kartlar kapanıyor.",retry:"Başka bir çift dene.",win:"Tahta tamamlandı! Tebrikler.",record:"Tahta tamamlandı! Yeni kişisel rekor.",emptyBest:"Henüz tamamlanmış oyun yok.",bestMoves:" hamle",progress:"Eşleşme ilerlemesi",card:"Kart",closed:"kapalı",opened:"açık",matched:"eşleşti",modules:"Modüller"
+        },
+        en:{
+          navHome:"Overview",navMarket:"Markets",navNews:"News",navGame:"Game",eyebrow:"Mini game",title:"Square Memory",intro:"Remember the symbols behind the cards, find their pairs and finish the board in as few moves as possible.",boardLabel:"Game board",pairs:"Pairs",moves:"Moves",timer:"Time",settings:"Game settings",difficulty:"Difficulty",easy:"Easy · 6 pairs",normal:"Normal · 8 pairs",hard:"Hard · 10 pairs",restart:"↻ New game",settingsTip:"A new game shuffles the cards.",bestTitle:"Personal best",bestTip:"Records are saved in this browser by difficulty.",howTitle:"How to play",step1:"Turn over two cards. Two cards count as one move.",step2:"Matching symbols stay face up.",step3:"Different symbols turn back over.",step4:"Keyboard: move with arrow keys, flip with Enter or Space.",footer:"Offline memory game running in the browser. No account or internet connection is required.",ready:"Choose a card to start.",first:"Now find its pair.",match:"A match! Find the next pair.",mismatch:"The symbols differ. Cards are turning back over.",retry:"Try another pair.",win:"Board complete! Well done.",record:"Board complete! A new personal best.",emptyBest:"No completed game yet.",bestMoves:" moves",progress:"Pair progress",card:"Card",closed:"face down",opened:"face up",matched:"matched",modules:"Modules"
+        },
+        de:{
+          navHome:"Übersicht",navMarket:"Börse",navNews:"Nachrichten",navGame:"Spiel",eyebrow:"Minispiel",title:"Quadrat-Memory",intro:"Merke dir die Symbole unter den Karten, finde die Paare und räume das Feld mit möglichst wenigen Zügen ab.",boardLabel:"Spielfeld",pairs:"Paare",moves:"Züge",timer:"Zeit",settings:"Spieleinstellungen",difficulty:"Schwierigkeitsgrad",easy:"Leicht · 6 Paare",normal:"Mittel · 8 Paare",hard:"Schwer · 10 Paare",restart:"↻ Neues Spiel",settingsTip:"Ein neues Spiel mischt die Karten.",bestTitle:"Persönlicher Rekord",bestTip:"Rekorde werden nach Schwierigkeitsgrad in diesem Browser gespeichert.",howTitle:"Spielanleitung",step1:"Decke zwei Karten auf. Zwei Karten zählen als ein Zug.",step2:"Gleiche Symbole bleiben offen.",step3:"Unterschiedliche Symbole werden wieder verdeckt.",step4:"Tastatur: mit Pfeiltasten navigieren, mit Enter oder Leertaste umdrehen.",footer:"Offline-Memoryspiel im Browser. Kein Konto und keine Internetverbindung erforderlich.",ready:"Wähle eine Karte zum Starten.",first:"Finde jetzt das passende Paar.",match:"Ein Paar! Finde das nächste.",mismatch:"Die Symbole sind verschieden. Die Karten werden verdeckt.",retry:"Versuche ein anderes Paar.",win:"Feld abgeschlossen! Gut gemacht.",record:"Feld abgeschlossen! Neuer persönlicher Rekord.",emptyBest:"Noch kein Spiel abgeschlossen.",bestMoves:" Züge",progress:"Paarfortschritt",card:"Karte",closed:"verdeckt",opened:"offen",matched:"Paar gefunden",modules:"Module"
+        }
+      };
+      const langIndex={tr:0,en:1,de:2};
+      const readStore=key=>{try{return localStorage.getItem(key)}catch{return null}};
+      const writeStore=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
+      const recordsKey="daily-dashboard-memory-best-v1";
+      let records={};
+      try{const parsed=JSON.parse(readStore(recordsKey)||"{}"); if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))records=parsed}catch{}
+      const urlLang=new URLSearchParams(location.search).get("lang");
+      let language=[ "tr","en","de"].includes(urlLang)?urlLang:"tr";
+      let game,startedAt=null,finishedSeconds=null,timeoutId=null,timerId=null,generation=0,statusKey="ready",buttons=[];
+      const t=key=>words[language][key];
+      const formatTime=sec=>String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+      const elapsed=()=>finishedSeconds??(startedAt===null?0:Math.floor((performance.now()-startedAt)/1000));
+      const difficulty=()=>Number($("difficulty").value);
+      function renderClock(){$("timer").textContent=formatTime(elapsed())}
+      function renderBest(){
+        const best=records[difficulty()];
+        $("best").textContent=G.validBest(best)?best.moves+t("bestMoves"):"—";
+        $("best-detail").textContent=G.validBest(best)?formatTime(best.seconds):t("emptyBest");
+      }
+      function renderStatus(){
+        $("status").textContent=t(statusKey);
+        $("status").classList.toggle("win",statusKey==="win"||statusKey==="record");
+      }
+      function render(){
+        const pairs=game.matched.length/2,total=game.board.length/2;
+        $("pairs").textContent=pairs+" / "+total;
+        $("moves").textContent=game.moves;
+        $("progress").setAttribute("aria-valuemax",String(total));
+        $("progress").setAttribute("aria-valuenow",String(pairs));
+        $("progress").setAttribute("aria-label",t("progress"));
+        $("progress-bar").style.width=(pairs/total*100)+"%";
+        for(let i=0;i<buttons.length;i++){
+          const btn=buttons[i], matched=game.matched.includes(i),open=game.open.includes(i),show=open||matched;
+          btn.classList.toggle("is-open",open);
+          btn.classList.toggle("is-matched",matched);
+          btn.querySelector(".back").hidden=show;
+          btn.querySelector(".symbol").hidden=!show;
+          btn.querySelector(".matched-mark").hidden=!matched;
+          btn.setAttribute("aria-disabled",String(matched||game.locked||open));
+          const name=t("card")+" "+(i+1)+": ";
+          btn.setAttribute("aria-label",name+(show?symbols[game.board[i]].name[langIndex[language]]+", "+t(matched?"matched":"opened"):t("closed")));
+        }
+        renderClock();renderStatus();renderBest();
+      }
+      function newGame(){
+        generation++;
+        clearTimeout(timeoutId);clearInterval(timerId);
+        timeoutId=null;timerId=null;startedAt=null;finishedSeconds=null;statusKey="ready";
+        game=G.createGame(difficulty());
+        $("board").replaceChildren();
+        buttons=game.board.map((value,i)=>{
+          const btn=document.createElement("button");
+          btn.type="button";btn.className="card";
+          btn.innerHTML='<span class="back" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="symbol" aria-hidden="true" hidden></span><span class="matched-mark" aria-hidden="true" hidden>✓</span>';
+          btn.querySelector(".symbol").textContent=symbols[value].mark;
+          btn.addEventListener("click",()=>choose(i));
+          btn.addEventListener("keydown",event=>{
+            const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[event.key];
+            if(delta===undefined)return;
+            event.preventDefault();
+            buttons[(i+delta+buttons.length)%buttons.length].focus();
+          });
+          $("board").append(btn);
+          return btn;
+        });
+        render();
+      }
+      function choose(i){
+        const result=G.flip(game,i);
+        if(result.event==="ignored")return;
+        if(startedAt===null){
+          startedAt=performance.now();
+          timerId=setInterval(renderClock,250);
+        }
+        game=result.game;
+        statusKey=result.event;
+        if(result.event==="mismatch"){
+          const round=generation;
+          timeoutId=setTimeout(()=>{
+            if(round!==generation)return;
+            game=G.closeMismatch(game);
+            statusKey="retry";
+            render();
+          },850);
+        } else if(result.event==="win"){
+          finishedSeconds=elapsed();
+          clearInterval(timerId);timerId=null;
+          const score={moves:game.moves,seconds:finishedSeconds};
+          if(G.betterScore(score,records[difficulty()])){
+            records[difficulty()]=score;
+            writeStore(recordsKey,JSON.stringify(records));
+            statusKey="record";
+          }
+        }
+        render();
+      }
+      function setLanguage(){
+        document.documentElement.lang=language;
+        document.title=t("title")+" · Daily Dashboard";
+        document.querySelectorAll("[data-i18n]").forEach(node=>{node.textContent=t(node.dataset.i18n)});
+        document.querySelector("nav").setAttribute("aria-label",t("modules"));
+        $("language").value=language;
+        document.querySelectorAll("nav a, a.brand").forEach(link=>{
+          const target=link.getAttribute("href").split("?")[0];
+          link.setAttribute("href",target+(language==="tr"?"":"?lang="+language));
+        });
+        if(game)render();
+      }
+      $("language").addEventListener("change",()=>{language=$("language").value;setLanguage()});
+      $("difficulty").addEventListener("change",newGame);
+      $("restart").addEventListener("click",newGame);
+      setLanguage();newGame();
+    })();
+  </script>
+</body>
+</html>

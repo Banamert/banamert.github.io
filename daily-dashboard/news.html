@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Hacker News ve GDELT kaynaklarından tarihli haber bağlantıları.">
+  <title>Daily Dashboard | Haberler</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--panel2:#17263a;--line:#26364b;--text:#e9f1fb;--muted:#a9bacd;--teal:#5eead4;--accent:#0f766e;--radius:18px}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -20%,#123c48 0,transparent 50%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none} button,select,input{font:inherit} button{cursor:pointer} button:disabled{cursor:wait;opacity:.65}
+    :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+    header{border-bottom:1px solid var(--line);background:#0b1220e0}
+    .nav{max-width:1180px;margin:auto;padding:16px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .brand{font-weight:750;letter-spacing:-.4px;margin-right:12px;display:flex;align-items:center;gap:10px}
+    .brand-mark{background:var(--accent);border:1px solid #2dd4bf80;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font-size:17px}
+    nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1}
+    nav a{padding:7px 12px;border-radius:9px;color:var(--muted)}nav a:hover,nav a[aria-current="page"]{background:var(--panel2);color:var(--teal)}
+    #uiLanguage{width:auto;padding:7px 12px}
+    main,footer{max-width:1180px;margin:auto;padding:28px 24px} .hero{margin:10px 0 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+    .eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:750}
+    h1{font-size:clamp(2rem,4vw,3.35rem);letter-spacing:-.06em;line-height:1.04;margin:10px 0} p{margin:0;color:var(--muted)}
+    .badge{border:1px solid var(--line);border-radius:999px;color:var(--teal);background:#15302c;padding:7px 12px;font-size:.81rem;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:20px}
+    .panel h2{margin:0 0 15px;font-size:1.05rem}
+    .fields{display:grid;grid-template-columns:1.15fr 1.65fr 1fr 1fr;gap:12px;align-items:end}
+    label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.82rem;font-weight:650}
+    input,select{min-width:0;width:100%;padding:11px 12px;background:#0d1728;border:1px solid #354760;border-radius:11px;color:var(--text)}
+    .primary{border:0;border-radius:11px;padding:12px 19px;background:var(--teal);color:#082422;font-weight:750;line-height:1.5}.primary:hover{background:#a7f3e8}
+    .bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .hint{font-size:.86rem;color:var(--muted);flex:1;min-width:175px}
+    .status{font-size:.92rem;color:var(--muted);margin:18px 0 12px;min-height:1.5em}
+    .status.error{color:#fbbfbc; background:#44252a;border:1px solid #734047;padding:12px;border-radius:10px}
+    .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .story{display:flex;flex-direction:column;gap:10px;padding:19px;border-radius:var(--radius);border:1px solid var(--line);background:var(--panel);min-width:0}
+    .story:hover{border-color:#427788;background:var(--panel2)}
+    .story-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.78rem}
+    .source{color:var(--teal);font-weight:750;max-width:100%;overflow-wrap:anywhere}
+    .story h3{line-height:1.4;font-size:1.08rem;margin:0;letter-spacing:-.016em;overflow-wrap:anywhere}
+    .story a:not(.discussion):hover{text-decoration:underline;text-underline-offset:3px;color:var(--teal)}
+    .story-links{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:auto;padding-top:5px;font-size:.86rem}
+    .read{color:var(--teal);font-weight:700}.discussion{color:var(--muted)}.discussion:hover{color:var(--teal)}
+    .count{font-variant-numeric:tabular-nums}
+    .placeholder{padding:34px;border-radius:var(--radius);border:1px dashed var(--line);color:var(--muted);text-align:center;grid-column:1/-1}
+    footer{border-top:1px solid var(--line);font-size:.81rem;color:var(--muted);display:flex;gap:15px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+    footer a{color:var(--teal)}footer a:hover{text-decoration:underline} [hidden]{display:none!important}
+    @media(max-width:850px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:580px){main,footer,.nav{padding-left:16px;padding-right:16px}.results,.fields{grid-template-columns:1fr}.nav{gap:9px}.brand{margin-right:auto}.nav nav{order:3;flex:0 0 100%;gap:3px}.panel,.story{padding:16px}.primary{width:100%}.hint{min-width:0}.hero{gap:12px;margin-top:0}}
+    @media(prefers-reduced-motion:no-preference){.story{transition:background .15s,border-color .15s}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌘</span> Daily Dashboard</a>
+    <nav aria-label="Modüller">
+      <a href="index.html" data-t="home">Ana ekran</a>
+      <a href="market.html" data-t="market">Piyasalar</a>
+      <a href="news.html" aria-current="page" data-t="news">Haberler</a>
+      <a href="game.html" data-t="game">Oyun</a>
+    </nav>
+    <select id="uiLanguage" aria-label="Arayüz dili / Interface language">
+      <option value="tr">TR</option><option value="en">EN</option><option value="de">DE</option>
+    </select>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div><span class="eyebrow" data-t="eyebrow">Takip et · Keşfet · Oku</span><h1 data-t="heading">Haber akışı</h1><p data-t="intro">Teknoloji gündemini veya dünyadaki gelişmeleri kaynaklarıyla incele.</p></div>
+    <span class="badge"><span class="dot" aria-hidden="true"></span><span id="providerBadge">Hacker News</span></span>
+  </section>
+  <section class="panel" aria-labelledby="filtersTitle">
+    <h2 id="filtersTitle" data-t="filters">Haber filtreleri</h2>
+    <form id="newsForm">
+      <div class="fields">
+        <label><span data-t="provider">Kaynak</span><select id="provider">
+          <option value="hn" data-t="hn">Teknoloji · Hacker News</option>
+          <option value="gdelt" data-t="gdelt">Dünya · GDELT</option>
+        </select></label>
+        <label><span data-t="topic">Konu veya anahtar kelime</span><input id="query" type="search" maxlength="80" autocomplete="off" placeholder="Python, ekonomi, Open Source…"></label>
+        <label><span data-t="period">Zaman aralığı</span><select id="period">
+          <option value="1" data-t="day">Son 24 saat</option><option value="7" data-t="week">Son 7 gün</option><option value="30" data-t="month">Son 30 gün</option>
+        </select></label>
+        <label id="orderLabel"><span data-t="sort">Sıralama</span><select id="order">
+          <option value="recent" data-t="recent">En yeni</option><option value="popular" data-t="popular">Öne çıkan</option>
+        </select></label>
+        <label id="articleLanguageLabel" hidden><span data-t="articleLanguage">Haber dili</span><select id="articleLanguage">
+          <option value="all" data-t="all">Tüm diller</option><option value="turkish" data-t="turkish">Türkçe</option><option value="german" data-t="german">Almanca</option><option value="english" data-t="english">İngilizce</option>
+        </select></label>
+      </div>
+      <div class="bottom"><p id="providerHint" class="hint"></p><button id="submit" class="primary" type="submit" data-t="refresh">Haberleri getir</button></div>
+    </form>
+  </section>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <section id="results" class="results" aria-label="Haber sonuçları" aria-busy="false"></section>
+  <noscript><p class="placeholder">Haberleri getirmek için JavaScript etkin olmalıdır. / Enable JavaScript to load headlines.</p></noscript>
+</main>
+<footer>
+  <span data-t="footer">Başlıklar ve bağlantılar dış kaynaklara aittir. Yayın tarihleri ile haberlerin taranma tarihleri farklı olabilir.</span>
+  <span><a href="https://hn.algolia.com/api" target="_blank" rel="noopener noreferrer">HN Search API</a> · <a href="https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/" target="_blank" rel="noopener noreferrer">GDELT DOC 2.0</a></span>
+</footer>
+
+<script id="news-core">
+/* Data transformation and source adapters; no dependencies or API keys. */
+const NewsCore = (() => {
+  const sources = ['hn', 'gdelt'];
+  const periods = [1, 7, 30];
+  function safeLink(raw) {
+    try {
+      if (typeof raw !== 'string' || !raw.trim()) return null;
+      const parsed = new URL(raw);
+      if (!['https:', 'http:'].includes(parsed.protocol) || parsed.username || parsed.password) return null;
+      return parsed;
+    } catch { return null; }
+  }
+  function validDate(n) {
+    const value = Number(n);
+    return Number.isFinite(value) && value > 0 && value <= 8640000000000000 ? value : null;
+  }
+  function parseGdeltDate(value) {
+    const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(value || '');
+    if (!m) return null;
+    const [,year,month,day,hour,min,sec] = m;
+    const iso = `${year}-${month}-${day}T${hour}:${min}:${sec}Z`;
+    const timestamp = Date.parse(iso);
+    if (!validDate(timestamp) || new Date(timestamp).toISOString().slice(0,19) !== iso.slice(0,19)) return null;
+    return timestamp;
+  }
+  function buildEndpoint(filters, now = Date.now()) {
+    if (!sources.includes(filters.provider)) throw new Error('Invalid source');
+    const days = Number(filters.days);
+    if (!periods.includes(days)) throw new Error('Invalid time range');
+    const query = String(filters.query || '').trim().slice(0,80);
+    if (filters.provider === 'hn') {
+      const popular = filters.order === 'popular';
+      const url = new URL('https://hn.algolia.com/api/v1/' + (popular ? 'search' : 'search_by_date'));
+      url.search = new URLSearchParams({
+        tags: 'story', hitsPerPage: '32', numericFilters: 'created_at_i>=' + Math.floor((now-days*86400000)/1000) + (popular ? ',points>0' : '')
+      }).toString();
+      if (query) url.searchParams.set('query', query);
+      return url;
+    }
+    const clean = query.replace(/[^\p{L}\p{N}\s._-]/gu, ' ').trim().replace(/\s+/g,' ');
+    const phrase = clean ? '"' + clean + '"' : '(economy OR technology OR politics OR science OR business)';
+    const languages = ['turkish','german','english'];
+    const languageFilter = languages.includes(filters.articleLanguage) ? ' sourcelang:' + filters.articleLanguage : '';
+    const url = new URL('https://api.gdeltproject.org/api/v2/doc/doc');
+    url.search = new URLSearchParams({query: phrase+languageFilter, mode:'artlist', format:'json', sort:'datedesc', timespan: days+'d', maxrecords:'32'}).toString();
+    return url;
+  }
+  function storyList(provider, payload) {
+    if (!payload || !sources.includes(provider)) throw new Error('Invalid response');
+    const raw = provider === 'hn' ? payload.hits : payload.articles;
+    if (!Array.isArray(raw)) throw new Error('Unexpected response format');
+    const seen = new Set();
+    const out = [];
+    for (const item of raw) {
+      if (!item || typeof item.title !== 'string' || !item.title.trim()) continue;
+      const direct = safeLink(item.url);
+      const id = /^\d+$/.test(String(item.objectID || '')) ? String(item.objectID) : null;
+      const discussion = provider === 'hn' && id ? 'https://news.ycombinator.com/item?id=' + id : null;
+      if (!direct && !discussion) continue;
+      const link = direct ? direct.href : discussion;
+      const key = direct ? direct.origin + direct.pathname + direct.search : link;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const posted = provider === 'hn' ? validDate(Number(item.created_at_i)*1000) || validDate(Date.parse(item.created_at || '')) : parseGdeltDate(item.seendate);
+      const author = provider === 'hn' && typeof item.author === 'string' ? item.author.trim().slice(0,80) : '';
+      const points = provider === 'hn' && Number.isFinite(item.points) ? item.points : null;
+      out.push({
+        title: item.title.trim(), url: link, article: Boolean(direct),
+        discussion, domain: direct ? direct.hostname.replace(/^www\./,'') : 'news.ycombinator.com',
+        timestamp: posted, author, points
+      });
+    }
+    return out;
+  }
+  return {safeLink, parseGdeltDate, buildEndpoint, storyList};
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = NewsCore;
+</script>
+<script>
+(() => {
+  'use strict';
+  const words = {
+    tr:{home:'Ana ekran',market:'Piyasalar',news:'Haberler',game:'Oyun',eyebrow:'Takip et · Keşfet · Oku',heading:'Haber akışı',intro:'Teknoloji gündemini veya dünyadaki gelişmeleri kaynaklarıyla incele.',filters:'Haber filtreleri',provider:'Kaynak',hn:'Teknoloji · Hacker News',gdelt:'Dünya · GDELT',topic:'Konu veya anahtar kelime',period:'Zaman aralığı',day:'Son 24 saat',week:'Son 7 gün',month:'Son 30 gün',sort:'Sıralama',recent:'En yeni',popular:'Öne çıkan',articleLanguage:'Haber dili',all:'Tüm diller',turkish:'Türkçe',german:'Almanca',english:'İngilizce',refresh:'Haberleri getir',fetching:'Haberler getiriliyor…',hnHint:'Teknoloji ve girişim haberleri, Hacker News topluluğundan. Saat, paylaşım zamanıdır.',gdeltHint:'GDELT, seçilen konuya ait dünya haberlerini tarar. İngilizce terimler daha iyi sonuç verir; saat, görülme zamanıdır.',placeholder:'Python, ekonomi, Open Source…',gdeltPlaceholder:'economy, climate, technology…',footer:'Başlıklar ve bağlantılar dış kaynaklara aittir. Yayın tarihleri ile haberlerin taranma tarihleri farklı olabilir.',read:'Haberi aç ↗',discuss:'HN tartışması ↗',points:'puan',unknown:'Tarih yok',empty:'Bu filtrelerle haber bulunamadı. Zaman aralığını genişletmeyi veya başka bir konu yazmayı dene.',updated:'Son başarılı sorgu',items:'haber',network:'Kaynağa şu an ulaşılamıyor. Biraz sonra tekrar dene veya diğer kaynağı seç.',rate:'Kaynak çok fazla istek aldı. Biraz bekleyip tekrar dene.',timeout:'Haber kaynağı zamanında yanıt vermedi. Tekrar deneyebilirsin.',wait:'Yeniden sorgulamak için birkaç saniye bekle.',loading:'Veri bekleniyor…'},
+    en:{home:'Dashboard',market:'Markets',news:'News',game:'Game',eyebrow:'Follow · Explore · Read',heading:'News feed',intro:'Explore technology headlines and developments around the world, with sources.',filters:'News filters',provider:'Source',hn:'Technology · Hacker News',gdelt:'World · GDELT',topic:'Topic or keyword',period:'Time range',day:'Last 24 hours',week:'Last 7 days',month:'Last 30 days',sort:'Sort',recent:'Newest',popular:'Popular',articleLanguage:'Article language',all:'All languages',turkish:'Turkish',german:'German',english:'English',refresh:'Load stories',fetching:'Loading stories…',hnHint:'Technology and startup stories shared by the Hacker News community. Time is the submission time.',gdeltHint:'GDELT indexes world news matching your search. English keywords work best; time is when an article was seen.',placeholder:'Python, economy, Open Source…',gdeltPlaceholder:'economy, climate, technology…',footer:'Headlines and links belong to their original sources. Publication and indexing times may differ.',read:'Open article ↗',discuss:'HN discussion ↗',points:'points',unknown:'Date unavailable',empty:'No stories match these filters. Try a wider time range or a different topic.',updated:'Last successful request',items:'stories',network:'The source is unavailable right now. Try later or choose the other source.',rate:'The source is receiving too many requests. Wait a little and try again.',timeout:'The news source did not respond in time. You can try again.',wait:'Wait a few seconds before refreshing.',loading:'Waiting for data…'},
+    de:{home:'Übersicht',market:'Märkte',news:'Nachrichten',game:'Spiel',eyebrow:'Verfolgen · Entdecken · Lesen',heading:'Nachrichten',intro:'Entdecke Technik und weltweite Entwicklungen mit Links zu den Quellen.',filters:'Nachrichtenfilter',provider:'Quelle',hn:'Technik · Hacker News',gdelt:'Weltweit · GDELT',topic:'Thema oder Stichwort',period:'Zeitraum',day:'Letzte 24 Stunden',week:'Letzte 7 Tage',month:'Letzte 30 Tage',sort:'Sortierung',recent:'Neueste',popular:'Beliebt',articleLanguage:'Artikelsprache',all:'Alle Sprachen',turkish:'Türkisch',german:'Deutsch',english:'Englisch',refresh:'Nachrichten laden',fetching:'Nachrichten werden geladen…',hnHint:'Technik- und Startup-Nachrichten aus der Hacker-News-Community. Angezeigt wird der Zeitpunkt des Beitrags.',gdeltHint:'GDELT durchsucht weltweite Nachrichten zum Thema. Englische Stichwörter funktionieren am besten; angezeigt wird der Erfassungszeitpunkt.',placeholder:'Python, Wirtschaft, Open Source…',gdeltPlaceholder:'economy, climate, technology…',footer:'Überschriften und Links stammen aus externen Quellen. Veröffentlichungs- und Erfassungszeit können abweichen.',read:'Artikel öffnen ↗',discuss:'HN-Diskussion ↗',points:'Punkte',unknown:'Datum unbekannt',empty:'Keine passenden Nachrichten gefunden. Wähle einen längeren Zeitraum oder ein anderes Thema.',updated:'Letzte erfolgreiche Abfrage',items:'Nachrichten',network:'Die Quelle ist zurzeit nicht erreichbar. Versuche es später oder wechsle die Quelle.',rate:'Die Quelle erhält zu viele Anfragen. Bitte warte etwas und versuche es erneut.',timeout:'Die Nachrichtenquelle hat nicht rechtzeitig geantwortet. Versuche es erneut.',wait:'Warte einige Sekunden, bevor du erneut lädst.',loading:'Warte auf Daten…'}
+  };
+  const $ = id => document.getElementById(id);
+  const elements = {lang:$('uiLanguage'), provider:$('provider'), query:$('query'), period:$('period'), order:$('order'), language:$('articleLanguage'), button:$('submit'), results:$('results'), status:$('status')};
+  let language = 'tr';
+  try {
+    const chosen = new URLSearchParams(location.search).get('lang') || localStorage.getItem('daily-dashboard-language');
+    if (words[chosen]) language = chosen;
+  } catch {}
+  const t = key => words[language][key];
+  let records = [], successfulAt = null, activeController = null, generation = 0, lastRequestAt = 0, lastState = 'loading';
+  const formatDate = ms => ms ? new Intl.DateTimeFormat(language,{dateStyle:'medium',timeStyle:'short'}).format(new Date(ms)) : t('unknown');
+  const currentFilters = () => ({provider:elements.provider.value, query:elements.query.value, days:elements.period.value, order:elements.order.value, articleLanguage:elements.language.value});
+  function setStatus(message, error=false) {
+    elements.status.textContent=message;
+    elements.status.classList.toggle('error',error);
+  }
+  function node(tag, cls, text) {
+    const n=document.createElement(tag); if(cls)n.className=cls; if(text!=null)n.textContent=text; return n;
+  }
+  function externalLink(text, href, cls) {
+    const a=node('a',cls,text); a.href=href; a.target='_blank'; a.rel='noopener noreferrer'; return a;
+  }
+  function renderRecords() {
+    elements.results.replaceChildren();
+    if (!records.length) {
+      if(lastState==='success')elements.results.append(node('p','placeholder',t('empty')));
+      return;
+    }
+    for (const story of records) {
+      const card=node('article','story');
+      const meta=node('div','story-meta');
+      meta.append(node('span','source',story.domain),node('time','',formatDate(story.timestamp)));
+      if(story.author)meta.append(node('span','', '@'+story.author));
+      if(story.points !== null)meta.append(node('span','count',story.points+' '+t('points')));
+      const heading=node('h3');
+      heading.append(externalLink(story.title,story.url,''));
+      const links=node('div','story-links');
+      if(story.article)links.append(externalLink(t('read'),story.url,'read'));
+      if(story.discussion)links.append(externalLink(t('discuss'),story.discussion,'discussion'));
+      card.append(meta,heading,links);
+      elements.results.append(card);
+    }
+  }
+  function showState() {
+    if(lastState==='success')setStatus(records.length+' '+t('items')+' · '+t('updated')+': '+formatDate(successfulAt));
+    else if(lastState==='network'||lastState==='rate'||lastState==='timeout')setStatus(t(lastState),true);
+    else if(lastState==='fetching')setStatus(t('fetching'));
+    else setStatus(t('loading'));
+  }
+  function providerFields() {
+    const gdelt=elements.provider.value==='gdelt';
+    $('orderLabel').hidden=gdelt;
+    $('articleLanguageLabel').hidden=!gdelt;
+    $('providerBadge').textContent=gdelt?'GDELT':'Hacker News';
+    $('providerHint').textContent=t(gdelt?'gdeltHint':'hnHint');
+    elements.query.placeholder=t(gdelt?'gdeltPlaceholder':'placeholder');
+  }
+  function translate() {
+    document.documentElement.lang=language;
+    document.title='Daily Dashboard | '+t('news');
+    document.querySelectorAll('[data-t]').forEach(n=>{n.textContent=t(n.dataset.t);});
+    elements.lang.value=language;
+    document.querySelectorAll('nav a, a.brand').forEach(a=>{const base=a.getAttribute('href').split('?')[0];a.setAttribute('href',base+'?lang='+language)});
+    providerFields(); renderRecords(); showState();
+  }
+  async function loadStories() {
+    // At most one user-triggered request every three seconds, no background polling.
+    if(Date.now()-lastRequestAt<3000){setStatus(t('wait'));return;}
+    lastRequestAt=Date.now();
+    const seq=++generation;
+    if(activeController)activeController.abort();
+    activeController=new AbortController();
+    const controller=activeController;
+    records=[]; successfulAt=null; lastState='fetching';
+    elements.button.disabled=true; elements.results.setAttribute('aria-busy','true');
+    providerFields(); renderRecords(); showState();
+    const filters=currentFilters();
+    const timeout=setTimeout(()=>controller.abort(),12000);
+    try {
+      const response=await fetch(NewsCore.buildEndpoint(filters),{signal:controller.signal,headers:{'Accept':'application/json'},credentials:'omit'});
+      if(!response.ok){const error=new Error('HTTP '+response.status);error.status=response.status;throw error;}
+      const payload=await response.json();
+      const parsed=NewsCore.storyList(filters.provider,payload);
+      if(seq!==generation)return;
+      records=parsed; successfulAt=Date.now();lastState='success';
+    } catch(error) {
+      if(seq!==generation)return;
+      lastState=error.name==='AbortError'?'timeout':error.status===429?'rate':'network';
+      records=[]; successfulAt=null;
+    } finally {
+      clearTimeout(timeout);
+      if(seq===generation){elements.button.disabled=false;elements.results.setAttribute('aria-busy','false');renderRecords();showState();}
+    }
+  }
+  elements.lang.addEventListener('change',()=>{
+    language=words[elements.lang.value]?elements.lang.value:'tr';
+    try{localStorage.setItem('daily-dashboard-language',language);}catch{}
+    translate();
+  });
+  elements.provider.addEventListener('change',()=>{
+    ++generation;if(activeController)activeController.abort();
+    records=[];successfulAt=null;lastState='loading';elements.button.disabled=false;
+    elements.results.setAttribute('aria-busy','false');providerFields();renderRecords();showState();
+  });
+  $('newsForm').addEventListener('submit',event=>{event.preventDefault();loadStories();});
+  translate();
+  loadStories();
+})();
+</script>
+</body>
+</html>
