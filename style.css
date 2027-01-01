@@ -4,3 +4,7 @@ html[data-theme="light"]{color-scheme:light;--bg:#f4f7fb;--surface:#fff;--text:#
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:2rem;padding-top:3rem;padding-bottom:3rem}.snapshot{max-width:38rem}.hero,.section,footer{padding-inline:1.3rem}.section{padding-block:3rem}.top{padding:1rem 1.3rem}.brand-muted{display:none}nav{gap:.9rem}.section-heading{align-items:flex-start;flex-direction:column}.section-heading>p{text-align:left;margin:0}.metrics strong{font-size:1.6rem}}
 @media(max-width:510px){.top{gap:.5rem}nav{gap:.65rem;font-size:.78rem}nav button span{display:none}.hero h1{font-size:clamp(2rem,9.5vw,3.8rem)}.grid,.method-grid{grid-template-columns:1fr}.snapshot{padding:1rem}.metrics{gap:.5rem}.metrics>div{padding:.7rem}.metrics strong{font-size:1.25rem}.actions{gap:.5rem}.primary,.secondary{font-size:.86rem;padding:.66rem .8rem}.card{padding:1.2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Compact language control, shared across every page. */
+.lang-switch{border:1px solid var(--line);border-radius:.45rem;padding:.38rem .55rem;font-weight:750;color:var(--accent);white-space:nowrap;line-height:1.5}.lang-switch:hover{border-color:var(--accent)}
+@media(max-width:510px){.top{align-items:flex-start}.top nav{flex-wrap:wrap;justify-content:flex-end;column-gap:.6rem;row-gap:.35rem}.lang-switch{padding:.32rem .45rem}}

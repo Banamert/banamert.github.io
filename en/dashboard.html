@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive sales dashboard with fictional data for 2025 and 2026.">
+  <title>Sales dashboard · Mert</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../dashboard.css">
+  <script src="../dashboard-data.js" defer></script>
+  <script src="../dashboard-logic.js" defer></script>
+  <script src="../dashboard.js" defer></script>
+<link rel="alternate" hreflang="de" href="https://banamert.github.io/dashboard.html"><link rel="alternate" hreflang="en" href="https://banamert.github.io/en/dashboard.html"><script src="../script.js" defer></script></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="index.html"><span class="monogram">M.</span> Mert<span class="brand-muted"> / Data Analytics</span></a>
+    <nav aria-label="Main navigation"><a href="index.html#projekte">Projects</a><a href="https://github.com/Banamert/Vertriebsanalyse">Source code ↗</a><button id="theme" type="button" aria-label="Switch to light theme" aria-pressed="false">☀ <span>Light</span></button><a class="lang-switch" href="../dashboard.html" hreflang="de" lang="de" aria-label="View in German">DE</a></nav>
+  </header>
+  <main id="main" class="dashboard">
+    <a class="back" href="index.html">← Back to portfolio</a>
+    <p class="eyebrow"><span class="dot"></span> LIVE DEMO / SALES ANALYTICS</p>
+    <h1 class="dash-title">Sales dashboard</h1>
+    <p class="dash-intro">Interactive analysis of revenue, costs and target attainment. The 5,942 simulated sales transactions from 2025 and 2026 are aggregated by month and region.</p>
+    <div class="filter-panel">
+      <label>Year <select id="year"><option value="2026">2026</option><option value="2025">2025</option></select></label>
+      <label>Region <select id="region"><option value="all">All regions</option><option value="Nord">North</option><option value="Ost">East</option><option value="Süd">South</option><option value="West">West</option></select></label>
+      <button id="reset" type="button" class="secondary dash-button">Reset</button>
+    </div>
+    <p class="sr-only" id="dash-status" aria-live="polite"></p>
+    <div class="kpi-grid">
+      <article><span>Revenue</span><strong id="revenue">–</strong><small id="orders">–</small></article>
+      <article><span>Contribution margin</span><strong id="profit">–</strong><small>Revenue minus recorded costs</small></article>
+      <article><span>Margin rate</span><strong id="margin">–</strong><small>Contribution / revenue</small></article>
+      <article><span>Target attainment</span><strong id="target">–</strong><small id="plan-note">Plan data is only available for 2026.</small></article>
+    </div>
+    <section class="dash-panel" aria-labelledby="chart-title">
+      <div class="panel-head"><div><p class="eyebrow">01 / TIME SERIES</p><h2 id="chart-title">Monthly revenue</h2></div><div class="legend"><span><i class="swatch actual"></i> Actual</span><span id="legend-plan"><i class="swatch plan"></i> Plan</span></div></div>
+      <div id="chart" class="chart" aria-label="Monthly chart"></div>
+      <p class="caption">Amounts in euros. Shared scale for each selection. Exact values appear in the table below.</p>
+    </section>
+    <section class="dash-panel" aria-labelledby="region-title">
+      <div class="panel-head"><div><p class="eyebrow">02 / REGIONS</p><h2 id="region-title">Revenue by region</h2></div></div>
+      <div id="regions" class="region-list"></div>
+    </section>
+    <section class="dash-panel" aria-labelledby="table-title">
+      <div class="panel-head"><div><p class="eyebrow">03 / DATA</p><h2 id="table-title">Monthly overview</h2></div><button id="download" type="button" class="secondary dash-button">Download CSV ↓</button></div>
+      <div class="table-wrap"><table><caption class="sr-only">Monthly overview for selected filters</caption><thead><tr><th>Month</th><th>Revenue</th><th>Costs</th><th>Contribution margin</th><th>Plan</th><th>Transactions</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+    <section class="dash-insight"><h2>How the analysis works</h2><p>Sales records were assigned to regions through the customer dimension and aggregated by month. Plan data exists only for 2026. KPIs and charts respond to the filters.</p><p><strong>Important:</strong> All data is synthetic. The analysis demonstrates methods, not the actual performance of a business.</p><a class="secondary" href="https://github.com/Banamert/Vertriebsanalyse">View Python, SQL and data model ↗</a></section>
+  </main>
+  <footer><span>Mert · Data Analytics Portfolio</span><a href="index.html">Home ↗</a><small>All data is fictional. No personal data.</small></footer>
+</body>
+</html>
