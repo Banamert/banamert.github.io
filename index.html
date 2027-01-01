@@ -6,6 +6,7 @@
   <meta name="description" content="Merts Business- und Data-Analytics-Portfolio mit SQL, Python und Excel.">
   <title>Mert · Data Analytics Portfolio</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -39,6 +40,7 @@
     </section>
     <section id="projekte" class="section">
       <div class="section-heading"><div><p class="eyebrow">01 / PROJECTS</p><h2>Ausgewählte Projekte</h2></div><p>Vier Anwendungen, unterschiedliche Methoden.<br>Alle mit simulierten Daten.</p></div>
+      <div class="dashboard-callout"><div><p class="eyebrow">NEU / LIVE DEMO</p><h3>Vertriebsdashboard ausprobieren</h3><p>Filter nach Jahr und Region, vergleiche Umsatz und Plan und exportiere die Kennzahlen als CSV.</p></div><a class="primary" href="dashboard.html">Dashboard öffnen ↗</a></div>
       <div class="filters" aria-label="Projekte filtern">
         <button type="button" data-filter="all" aria-pressed="true">Alle</button>
         <button type="button" data-filter="sql" aria-pressed="false">SQL</button>
@@ -52,6 +54,8 @@
           <span class="card-number">01 / SALES</span><div class="mini-chart" role="img" aria-label="Schematische Balkengrafik"><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:78%"></i><i style="--h:66%"></i><i style="--h:91%"></i></div>
           <h3>Vertriebsanalyse</h3><p>Umsatz, Marge und Plan-Ist im Vergleich. Vom Sternschema bis zum Excel-Dashboard.</p>
           <div class="tags"><span>SQL</span><span>Python</span><span>Excel</span></div>
+          <a class="card-link" href="dashboard.html">Interaktive Analyse ↗</a>
+          <a class="card-link" href="https://github.com/Banamert/Vertriebsanalyse">Quellcode ansehen ↗</a>
         </article>
         <article class="card" data-tags="sql python excel">
           <span class="card-number">02 / HEALTHCARE</span><div class="mini-chart lines" role="img" aria-label="Schematische Auslastungsgrafik"><i style="--h:91%"></i><i style="--h:87%"></i><i style="--h:95%"></i><i style="--h:89%"></i><i style="--h:95%"></i><i style="--h:83%"></i></div>
@@ -62,11 +66,13 @@
           <span class="card-number">03 / BUSINESS</span><div class="mini-chart heatmap" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <h3>Business Analytics</h3><p>Marketing, Kohorten, A/B-Tests, Kündigungsprognosen und Preisoptimierung.</p>
           <div class="tags"><span>SQL</span><span>Python</span><span>ML</span></div>
+          <a class="card-link" href="https://github.com/Banamert/business-analytics-projekte">Quellcode ansehen ↗</a>
         </article>
         <article class="card" data-tags="sql python">
           <span class="card-number">04 / LOGISTICS</span><div class="mini-chart horizontal" role="img" aria-label="OTIF: A 82,6 Prozent; B 77,4 Prozent; C 82,1 Prozent"><i style="--h:82.6%"></i><i style="--h:77.4%"></i><i style="--h:82.1%"></i></div>
           <h3>Lieferperformance (OTIF)</h3><p>Pünktliche und vollständige Lieferungen nach Region, Monat und Dienstleister.</p>
           <div class="tags"><span>SQL</span><span>Python</span><span>KPI</span></div>
+          <a class="card-link" href="https://github.com/Banamert/business-analytics-projekte/tree/main/07_lieferperformance">Projekt ansehen ↗</a>
         </article>
       </div>
     </section>
@@ -79,6 +85,6 @@
       </div>
     </section>
   </main>
-  <footer><span>Mert · Data Analytics Portfolio</span><a href="https://github.com/Banamert">GitHub ↗</a><small>Alle Projekte verwenden fiktive Daten. Die Projektdateien sind derzeit privat.</small></footer>
+  <footer><span>Mert · Data Analytics Portfolio</span><a href="https://github.com/Banamert">GitHub ↗</a><small>Alle Projekte verwenden fiktive Daten. Ausgewählte Projekte sind öffentlich; andere bleiben privat.</small></footer>
 </body>
 </html>

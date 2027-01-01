@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktives Vertriebsdashboard mit fiktiven Daten für 2025 und 2026.">
+  <title>Vertriebsdashboard · Mert</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard-data.js" defer></script>
+  <script src="dashboard-logic.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header class="top">
+    <a class="brand" href="index.html"><span class="monogram">M.</span> Mert<span class="brand-muted"> / Data Analytics</span></a>
+    <nav aria-label="Hauptnavigation"><a href="index.html#projekte">Projekte</a><a href="https://github.com/Banamert/Vertriebsanalyse">Quellcode ↗</a></nav>
+  </header>
+  <main id="main" class="dashboard">
+    <a class="back" href="index.html">← Zurück zum Portfolio</a>
+    <p class="eyebrow"><span class="dot"></span> LIVE DEMO / SALES ANALYTICS</p>
+    <h1 class="dash-title">Vertriebsdashboard</h1>
+    <p class="dash-intro">Interaktive Auswertung von Umsatz, Kosten und Planerfüllung. Die 5.942 simulierten Verkaufspositionen aus 2025 und 2026 wurden auf Monat und Region zusammengefasst.</p>
+    <div class="filter-panel">
+      <label>Jahr <select id="year"><option value="2026">2026</option><option value="2025">2025</option></select></label>
+      <label>Region <select id="region"><option value="all">Alle Regionen</option><option>Nord</option><option>Ost</option><option>Süd</option><option>West</option></select></label>
+      <button id="reset" type="button" class="secondary dash-button">Zurücksetzen</button>
+    </div>
+    <p class="sr-only" id="dash-status" aria-live="polite"></p>
+    <div class="kpi-grid">
+      <article><span>Umsatz</span><strong id="revenue">–</strong><small id="orders">–</small></article>
+      <article><span>Deckungsbeitrag</span><strong id="profit">–</strong><small>Umsatz minus erfasste Kosten</small></article>
+      <article><span>Marge</span><strong id="margin">–</strong><small>Deckungsbeitrag / Umsatz</small></article>
+      <article><span>Planerfüllung</span><strong id="target">–</strong><small id="plan-note">Plan ist nur für 2026 vorhanden.</small></article>
+    </div>
+    <section class="dash-panel" aria-labelledby="chart-title">
+      <div class="panel-head"><div><p class="eyebrow">01 / ZEITVERLAUF</p><h2 id="chart-title">Monatlicher Umsatz</h2></div><div class="legend"><span><i class="swatch actual"></i> Ist</span><span id="legend-plan"><i class="swatch plan"></i> Plan</span></div></div>
+      <div id="chart" class="chart" aria-label="Monatsdiagramm"></div>
+      <p class="caption">Werte in Euro. Gemeinsame Skala je Auswahl. Die exakten Beträge stehen in der Tabelle unten.</p>
+    </section>
+    <section class="dash-panel" aria-labelledby="region-title">
+      <div class="panel-head"><div><p class="eyebrow">02 / REGIONEN</p><h2 id="region-title">Umsatz nach Region</h2></div></div>
+      <div id="regions" class="region-list"></div>
+    </section>
+    <section class="dash-panel" aria-labelledby="table-title">
+      <div class="panel-head"><div><p class="eyebrow">03 / DATEN</p><h2 id="table-title">Monatsübersicht</h2></div><button id="download" type="button" class="secondary dash-button">CSV herunterladen ↓</button></div>
+      <div class="table-wrap"><table><caption class="sr-only">Monatsübersicht für die gewählten Filter</caption><thead><tr><th>Monat</th><th>Umsatz</th><th>Kosten</th><th>Deckungsbeitrag</th><th>Plan</th><th>Positionen</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+    <section class="dash-insight"><h2>So wurde die Analyse aufgebaut</h2><p>Verkaufsdaten wurden über die Kundendimension den Regionen zugeordnet und auf Monate aggregiert. Planwerte existieren nur für 2026. Die Kennzahlen und Grafiken passen sich den Filtern an.</p><p><strong>Wichtig:</strong> Alle Daten sind synthetisch. Die Analyse demonstriert Methoden, nicht die tatsächliche Leistung eines Unternehmens.</p><a class="secondary" href="https://github.com/Banamert/Vertriebsanalyse">Python, SQL und Datenmodell ansehen ↗</a></section>
+  </main>
+  <footer><span>Mert · Data Analytics Portfolio</span><a href="index.html">Startseite ↗</a><small>Alle Daten sind frei erfunden. Keine personenbezogenen Daten.</small></footer>
+</body>
+</html>
