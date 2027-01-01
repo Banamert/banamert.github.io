@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Wo werden Bestellungen verspätet oder unvollständig geliefert?">
+<title>Lieferperformance (OTIF) · Fallstudie · Mert</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cases.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top"><a class="brand" href="index.html"><span class="monogram">M.</span> Mert<span class="brand-muted"> / Data Analytics</span></a><nav aria-label="Hauptnavigation"><a href="cases.html">Fallstudien</a><button type="button" id="theme" aria-label="Helles Design einschalten" aria-pressed="false">☀ <span>Hell</span></button></nav></header>
+<main id="main" class="case-shell">
+<a class="case-back" href="cases.html">← Alle Fallstudien</a>
+<section class="case-hero"><p class="eyebrow"><span class="dot"></span> LOGISTICS / SERVICE QUALITY · FALLSTUDIE 04</p><h1>Lieferperformance (OTIF)</h1><p class="case-lead">Wo werden Bestellungen verspätet oder unvollständig geliefert?</p><p class="case-intro">Eine simulierte Logistikanalyse kombiniert zugesagte und tatsächliche Liefertermine mit bestellter und gelieferter Menge. Ziel ist eine Kennzahl, die Zuverlässigkeit nachvollziehbar misst.</p><div class="tags"><span>Python</span><span>SQL</span><span>OTIF</span><span>KPI-Definition</span><span>Datenqualität</span></div></section>
+<div class="case-metrics" aria-label="Zentrale Kennzahlen"><article><strong>2.400</strong><span>Simulierte Lieferungen</span></article><article><strong>80,6 %</strong><span>OTIF gesamt</span></article><article><strong>1.935</strong><span>Pünktlich &amp; vollständig</span></article></div>
+<p class="case-disclaimer">Simulierte Daten · Methodendemonstration · Keine realen Unternehmen oder Personen</p>
+<section class="case-block"><p class="eyebrow">01 / GESCHÄFTSFRAGE</p><h2>Das Problem</h2><p>Die reine Pünktlichkeitsquote kann ein verzerrtes Bild ergeben, wenn Aufträge unvollständig ankommen. Für eine ganzheitliche Servicebewertung müssen beide Bedingungen gemeinsam betrachtet werden.</p></section>
+<section class="case-block"><p class="eyebrow">02 / VORGEHEN</p><h2>Die Analyse</h2><div class="case-steps"><article><span class="step-index">01</span><h3>OTIF definieren</h3><p>Eine Lieferung zählt nur, wenn sie spätestens am zugesagten Datum und in voller bestellter Menge eintrifft.</p></article><article><span class="step-index">02</span><h3>Daten gruppieren</h3><p>SQL aggregiert Lieferungen nach Versandmonat, Region und Dienstleister.</p></article><article><span class="step-index">03</span><h3>Ergebnisse gewichten</h3><p>Die Gesamtquote wird aus den absoluten Anzahlen berechnet, nicht als Mittelwert einzelner Prozentquoten.</p></article></div></section>
+<section class="case-block"><p class="eyebrow">03 / ERGEBNISSE</p><h2>Was zeigen die Daten?</h2><div class="case-findings"><article><h3>Gesamtleistung</h3><p>1.935 von 2.400 Aufträgen erfüllen beide Kriterien (80,6 %).</p></article><article><h3>Dienstleister</h3><p>A: 82,61 %, B: 77,40 %, C: 82,05 % OTIF.</p></article><article><h3>Regionaler Schwerpunkt</h3><p>Ost erreicht 71,36 %, West 85,17 % in der Simulation.</p></article></div></section>
+<section class="case-block case-recommend"><p class="eyebrow">04 / NÄCHSTE SCHRITTE</p><h2>Handlungsempfehlungen</h2><ol><li>Abweichungen zuerst nach Region und Dienstleister untersuchen.</li><li>Bei echten Daten Sendungsart, zugesagte Laufzeit, Volumen und Verspätungsgründe in die Analyse aufnehmen.</li><li>Die Kennzahl monatlich mit nachvollziehbarer Definition prüfen.</li></ol><h3>Grenzen der Analyse</h3><p>Höhere Verspätungswahrscheinlichkeiten für B und Ost wurden in der Simulation vorgegeben. Offene oder stornierte Lieferungen sind nicht modelliert. Die Ergebnisse erlauben keine Aussage über reale Dienstleister.</p><div class="actions"><a class="primary" href="https://github.com/Banamert/business-analytics-projekte/tree/main/07_lieferperformance">OTIF-Code, SQL und Tests ↗</a></div></section>
+<section class="case-next"><p class="eyebrow">WEITERE FALLSTUDIEN</p><div class="case-next-grid"><a href="case-sales.html"><span>01 / SALES / CONTROLLING</span><strong>Vertriebsanalyse ↗</strong></a><a href="case-healthcare.html"><span>02 / HEALTHCARE / OPERATIONS</span><strong>Pflegeheim-Datenanalyse ↗</strong></a><a href="case-business.html"><span>03 / BUSINESS / EXPERIMENTATION</span><strong>Business Analytics: A/B-Test ↗</strong></a></div></section>
+</main><footer><span>Mert · Data Analytics Portfolio</span><a href="https://github.com/Banamert">GitHub ↗</a></footer>
+</body></html>
